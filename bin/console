@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+// application.php
+
+require __DIR__.'/../vendor/autoload.php';
+
+// stack overflowed hard
+// what even is PHP this looks like druidic code ngl
+
+use Mantledevelopment\PhpTest\Channel\EmailSendingService;
+use Mantledevelopment\PhpTest\Channel\SMSSendingService;
+use Mantledevelopment\PhpTest\Command\SendNotificationCommand;
+
+use Mantledevelopment\PhpTest\NotificationService;
+use Symfony\Component\Console\Application;
+
+$application = new Application();
+
+$notificationService = new NotificationService([
+    new EmailSendingService(),
+    new SMSSendingService(),
+]);
+
+// the docs saying addCommand should not work and I should
+// use add. But add doesn't work for me ???
+// whatever works ig
+$application->addCommand(
+    new SendNotificationCommand($notificationService)
+);
+
+$application->run();

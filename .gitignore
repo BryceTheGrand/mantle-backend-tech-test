@@ -1,0 +1,32 @@
+# Composer
+/vendor/
+composer.phar
+composer.lock
+
+# PHPUnit
+/.phpunit.cache/
+/.phpunit.result.cache
+.phpunit.result.cache
+/coverage/
+/build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.php-cs-fixer.cache
+.phpcs-cache
+.phpstan.cache/
+.psalm/
